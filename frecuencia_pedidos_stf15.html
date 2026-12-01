@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Frecuencia de pedidos a proveedores - Fithub Bogota STF 15" />
+  <meta name="theme-color" content="#3b5bfd" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>" />
+  <title>Frecuencia de Pedidos - 2026 | Bogota (STF 15)</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f9fafc;
+      --text: #182230;
+      --muted: #667085;
+      --border: #e4e7ec;
+      --primary: #3b5bfd;
+      --primary-hover: #2b48e8;
+      --primary-soft: #eef2ff;
+      --success-soft: #ecfdf3;
+      --warn-soft: #fef9e7;
+      --err-soft: #fef3f2;
+      --err-border: #fecdca;
+      --err-text: #b42318;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .city-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #c7d2fe;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .badge.sync {
+      background: var(--success-soft);
+      border-color: #abefc6;
+      color: #067647;
+    }
+
+    .badge.error {
+      background: var(--err-soft);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    select, input[type="text"], input[type="url"] {
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      outline: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn:hover { background: var(--surface-alt); }
+    .btn.active { background: var(--primary-soft); border-color: #c7d2fe; color: var(--primary); }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-whatsapp {
+      background: #25d366;
+      border-color: #20bd5a;
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 6px 10px;
+    }
+
+    .btn-whatsapp.disabled {
+      background: #f2f4f7;
+      border-color: #e4e7ec;
+      color: #98a2b3;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .btn-edit {
+      background: var(--surface);
+      border-color: #c7d2fe;
+      color: var(--primary);
+      font-size: 0.8rem;
+      padding: 6px 9px;
+    }
+
+    .btn-edit:hover { background: var(--primary-soft); }
+
+    .btn-delete {
+      background: var(--surface);
+      border-color: var(--err-border);
+      color: var(--err-text);
+      font-size: 0.8rem;
+      padding: 6px 9px;
+    }
+
+    .btn-delete:hover { background: var(--err-soft); }
+
+    .actions-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .script-bar, .editor-panel, .diag-box {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    .script-bar input[type="url"] { flex: 1; min-width: 260px; }
+    .editor-panel { display: none; }
+    .editor-panel.open { display: flex; }
+    .editor-panel.editing-mode {
+      border-color: #a5b4fc;
+      background: #fcfdff;
+    }
+
+    .diag-box {
+      display: none;
+      background: var(--err-soft);
+      border-color: var(--err-border);
+      color: var(--err-text);
+      font-weight: 500;
+    }
+    .diag-box.show { display: block; }
+
+    .days-bar {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(120px, 1fr));
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .day-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 9px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+    }
+
+    .day-tab.active {
+      background: var(--primary-soft);
+      border-color: #c7d2fe;
+      color: var(--primary);
+    }
+
+    .kpi-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .filter-bar {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .table-card {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    thead th {
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr.has-obs { background: var(--warn-soft); }
+
+    .prov-name { font-weight: 700; }
+    .meta-sub { font-size: 0.73rem; color: var(--muted); margin-top: 3px; }
+    .day-tag {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6px;
+      padding: 1px 6px;
+      vertical-align: middle;
+    }
+    .chk-box { width: 19px; height: 19px; accent-color: var(--primary); cursor: pointer; }
+    .obs-input { width: 100%; min-width: 180px; padding: 6px 9px; font-size: 0.82rem; }
+    .day-select { padding: 5px 8px; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-card">
+      <div class="title-group">
+        <h1>Frecuencia de Pedidos - 2026</h1>
+        <span class="city-pill">BOGOTA · STF 15</span>
+        <span class="badge" id="userBadge">Ricardo De La Hoz</span>
+        <span class="badge sync" id="syncBadge">Listo</span>
+      </div>
+
+      <div class="controls-row">
+        <label for="weekSelect" style="font-size:0.85rem;font-weight:600;color:var(--muted);">Semana:</label>
+        <select id="weekSelect"></select>
+        <button type="button" class="btn btn-primary" id="btnLoadEstado">Sincronizar con Drive</button>
+        <button type="button" class="btn" id="btnToggleEditor">Agregar / Editar Proveedor</button>
+      </div>
+    </header>
+
+    <div class="script-bar">
+      <strong>Apps Script URL (/exec):</strong>
+      <input type="url" id="scriptUrlInput" placeholder="Opcional: pega aqui tu URL /exec si quieres sincronizar con Apps Script..." />
+      <label for="userNameInput" style="font-weight:600;">ActualizadoPor:</label>
+      <input type="text" id="userNameInput" value="Ricardo De La Hoz" style="width:180px;" />
+      <button type="button" class="btn" id="btnSaveConfig">Guardar y Probar</button>
+      <button type="button" class="btn" id="btnPushCatalog">Subir catalogo a Drive</button>
+      <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin-left:auto;">
+        <input type="checkbox" id="autoSyncChk" /> Auto-sync (45s)
+      </label>
+    </div>
+
+    <div class="diag-box" id="diagBox"></div>
+
+    <div class="editor-panel" id="editorPanel">
+      <strong id="editorTitle" style="width:100%;">Agregar proveedor y su dia de frecuencia:</strong>
+      <input type="text" id="newId" placeholder="ID (ej. L102)" style="width:110px;" />
+      <select id="newDia">
+        <option value="LUNES">LUNES</option>
+        <option value="MARTES">MARTES</option>
+        <option value="MIERCOLES">MIERCOLES</option>
+        <option value="JUEVES">JUEVES</option>
+        <option value="VIERNES">VIERNES</option>
+      </select>
+      <input type="text" id="newProveedor" placeholder="Proveedor *" style="min-width:220px;" />
+      <input type="text" id="newBrand" placeholder="Marca" style="width:150px;" />
+      <input type="text" id="newTipo" placeholder="Tipo (ej. Pareto)" style="width:120px;" />
+      <input type="text" id="newPhone" placeholder="Telefono (ej. 3001234567)" style="width:175px;" />
+      <button type="button" class="btn btn-primary" id="btnSaveProveedor">Guardar Proveedor</button>
+      <button type="button" class="btn" id="btnCancelEdit" style="display:none;">Cancelar edicion</button>
+    </div>
+
+    <nav class="days-bar" id="daysBar"></nav>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">Avance Solicitudes (Dia · STF 15)</div>
+          <div class="kpi-value" id="kpiProgress">0 / 0 (0%)</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">Total Novedades / Observaciones</div>
+          <div class="kpi-value" id="kpiObs">0</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="filter-bar">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex:1;">
+        <input type="text" id="searchInput" placeholder="Buscar en toda la semana (proveedor, marca o item)..." style="min-width:290px;" />
+        <select id="statusFilter">
+          <option value="all">Todos los estados</option>
+          <option value="pending">Pendientes</option>
+          <option value="requested">Solicitados</option>
+        </select>
+        <button type="button" class="btn" id="btnOnlyObs">Con Observaciones</button>
+      </div>
+      <div id="visibleCountLabel" style="font-size:0.8rem;color:var(--muted);"></div>
+    </section>
+
+    <main class="table-card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Proveedor</th>
+              <th>Brand</th>
+              <th>Tipo</th>
+              <th>Frecuencia (Dia)</th>
+              <th style="text-align:center;">STF 15</th>
+              <th style="min-width:240px;">Observaciones</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const WHATSAPP_MESSAGE = "Hola, \u00bfc\u00f3mo est\u00e1s? Quer\u00eda preguntarte c\u00f3mo van los despachos de las \u00f3rdenes de compra pendientes que tenemos actualmente. Estuve revisando y veo que a\u00fan hay algunos pedidos por entregar. \u00bfMe cuentas por favor c\u00f3mo avanzan y si tienes alguna novedad? Muchas gracias";
+
+    const RAW_CSV = [
+      "ID,Dia,Proveedor,Marca,Tipo,STF15,CodigoPais,Telefono",
+      "L1,LUNES,1 SOURCE SAS,Danfive Foods,Pareto,SI,57,301 3752364",
+      "L2,LUNES,4 ELEMENTOS S.A.S.,D'Italia,Pareto,SI,57,314 8275627",
+      "L3,LUNES,ABC COCINA S.A.S.,Del Origen,Pareto,SI,57,323 3892070",
+      "L4,LUNES,AFMA SAS,Damar Snacks,Pareto,SI,57,321 4519520",
+      "L5,LUNES,ALEXANDRA SANCLEMENTE MEJIA,Nush Mindfoodness,-,SI,57,313 7164988",
+      "L6,LUNES,Alimentos Nebraska SAS,Fithub,Pareto,SI,57,318 7168850",
+      "L7,LUNES,ALIMENTOS SALUDABLES VILLA SANTOS SAS,Villa Santos,Pareto,SI,57,317 5016233",
+      "L8,LUNES,ALPINA PRODUCTOS ALIMENTICIOS S.A. BIC,Alpina,Pareto,SI,57,318 7161938",
+      "L9,LUNES,AM SANTA SAS,Chacha,Pareto,SI,57,323 7965870",
+      "L10,LUNES,AMANDE COCINA S.A.S.,Amande,Pareto,SI,57,3108553476",
+      "L11,LUNES,Andrea Paola Barreto,Vitanas,Pareto,SI,57,304 4534995",
+      "L12,LUNES,AREPFIT S.A.S.,Arepfit,Pareto,SI,57,300 4887586",
+      "L14,LUNES,BIODISTRIBUCIONES TERRA S.A.S.,Karavansay,Pareto,SI,57,318 4624066",
+      "L15,LUNES,BODAI FOODS SAS,Bodai,Pareto,SI,57,317 6563267",
+      "L16,LUNES,BULKFIT S.A.S,One Bar,Pareto,SI,57,311 7016659",
+      "L18,LUNES,CAROLINE CORREA CARDONA,Kalan,Pareto,SI,57,321 4685287",
+      "L20,LUNES,Cinco Avellanas Sas,Cinco Avellanas,-,SI,57,300 6772486",
+      "L22,LUNES,COMERCIALIZADORA AGRANEL SAS,Fithub,Pareto,SI,57,317 3378684",
+      "L23,LUNES,COMERCIALIZADORA INTERNACIONAL COCOLMEX S.A.S,A de Coco,Pareto,SI,57,317 5267560",
+      "L24,LUNES,PRODUCTOS VICKY S.A.S.,Fithub,-,SI,57,318 7122235",
+      "L25,LUNES,COMERCIAL + BIOS S. A. S.,Antillana,-,SI,57,313 5861019",
+      "L26,LUNES,CORREA COUSINS S.A.S,Mils,-,SI,57,312 3087768",
+      "L28,LUNES,CRON FOODS SAS,JoyFuds,Pareto,SI,57,310 6235251",
+      "L31,LUNES,DELIPAVO S.A.S,Delipavo,Pareto,SI,57,321 2155685",
+      "L32,LUNES,DELYNAT SAS,Prodelagro,Pareto,SI,57,315 6966420",
+      "L33,LUNES,ALIMENTOS MAKARENA SAS,Mauka,Pareto,SI,57,315 4099646",
+      "L34,LUNES,EFFEKT S.A.S,Effekt,Pareto,SI,57,322 7044608",
+      "L35,LUNES,Elemental Foods S.A.S,Elemental Foods,Pareto,SI,57,316 7746812",
+      "L36,LUNES,ELITE NUTRITION GROUP S.A.S.,Nutramerican,Pareto,SI,57,321 7601447",
+      "L38,LUNES,EUROCOL LTDA,Gallo,Pareto,SI,57,318 4705364",
+      "L39,LUNES,FASALACT SAS,Sketos,Pareto,SI,57,3004162967",
+      "L40,LUNES,FHN NUTRITION SAS,Fhn Nutrition,-,SI,57,321 3709409",
+      "L42,LUNES,FIT NUTRITION USA S.A.S.,Applied Nutrition,Pareto,SI,57,3016400265",
+      "L43,LUNES,FITT GLOBAL S.A.S.,The Protein Choice,-,SI,57,301 2633110",
+      "L44,LUNES,Fondant Cakes Ltda,Fondant cakes,-,SI,57,321 9143010",
+      "L45,LUNES,GRUPO JUCADI SAS,Sinutre,Pareto,SI,57,305 8150695",
+      "L46,LUNES,HEALTHY SPORTS COLOMBIA,Healthy America,Pareto,SI,57,318 3732004",
+      "L47,LUNES,HERNANDO ARANGO ESCOBAR,La Banquiva,Pareto,SI,57,311 3246880",
+      "L48,LUNES,IFN LAB S.A.S,Higgs,-,SI,57,300 3086000",
+      "L50,LUNES,INDUSTRIAS DE ALIMENTOS PARA DIETAS ESPECIALES SAS,Vitad,Pareto,SI,57,312 8141451",
+      "L51,LUNES,INDUSTRIAS SALUDABLES P&P S.A.S.,Pamela Perez,Pareto,SI,57,312 4785827",
+      "L52,LUNES,INVERSIONES HUEVOS DOBLE OO SAS,Huevos Doble,-,SI,57,314 2041605",
+      "L53,LUNES,INVERSIONES PH PLUS SAS,Ph Plus,-,SI,57,323 4392470",
+      "L54,LUNES,EUB S.A.S,Es un Balance,Pareto,SI,57,301 1700384",
+      "L55,LUNES,ISSAVP GROUP S.A.S,Natif,Pareto,SI,57,321 2866043",
+      "L56,LUNES,JUAN CORDOBA FERNANDEZ,La Rambla,Pareto,SI,57,300 5006258",
+      "L57,LUNES,KRIMA S.A.S,Krima,Pareto,SI,57,317 6360751",
+      "L59,LUNES,MACONDO TROPICAL FOOD S.A.S,Fithub,Pareto,SI,57,323 7755157",
+      "L60,LUNES,MAFUN LINEA SALUDABLE DE COLOMBIA SAS,Krost,Pareto,SI,57,300 8020747",
+      "L63,LUNES,MILAH'S COMPANY S.A.S,Bite,Pareto,SI,57,305 3198052",
+      "L64,LUNES,MIVASSI REPOSTERIA SALUDABLE S.A.S.,Mivassi,-,SI,57,310 6095284",
+      "L65,LUNES,MUMU COLOMBIA SAS,Mumu,Pareto,SI,57,305 4251953",
+      "L66,LUNES,OLU AND CO S.A.S,OLU,Pareto,SI,57,324 5992193",
+      "L67,LUNES,PALAMANO SNACKS SAS,Palamano,Pareto,SI,57,305 2446782",
+      "L68,LUNES,PALANTE HOLDING S.A.S.,Fuxion,Pareto,SI,57,320 5236596",
+      "L69,LUNES,PAN DE JUANISSS SAS,Siempre Natural,Pareto,SI,57,316 2540387",
+      "L70,LUNES,PANGEA NATURAL PRODUCTS S.A.S.,Pangea,Pareto,SI,57,316 0108510",
+      "L71,LUNES,Paula Andrea Vinasco Alvarez,Fithub,-,SI,57,314 6181631",
+      "L72,LUNES,PERCIBIDO S.A.S,Manzato,-,SI,57,305 3341716",
+      "L74,LUNES,PRODUCTOS INTEGRALES VITAL S.A.S,Vital,Pareto,SI,57,320 3108530",
+      "L75,LUNES,PRODUCTOS SALUGRAN LM S.A.S,Salugran,Pareto,SI,57,311 3417161",
+      "L76,LUNES,QUNNO S.A.S.,Qunno,Pareto,SI,57,320 4617674",
+      "L78,LUNES,COAMESA DE COLOMBIA S.A.S,Silk,-,SI,57,321 4717355",
+      "L79,LUNES,SAN MARTIN LACTEOS S.A.S.,San Martin,Pareto,SI,57,310 4345835",
+      "L81,LUNES,SANTOSANO S.A.S.,Santosano,Pareto,SI,57,300 8620836",
+      "L82,LUNES,SAVVY CORP S.A.S,Savvy,Pareto,SI,57,313 2125701",
+      "L83,LUNES,SEGURIDAD ALIMENTARIA DE OCCIDENTE S A S,Quinoa Club,Pareto,SI,57,315 4323200",
+      "L84,LUNES,SER FIT SAS,Ser Fit,-,SI,57,315 7111825",
+      "L85,LUNES,SIERRA FLOR COMPANY S.A.S.,Sierra Flor,Pareto,SI,57,322 5820805",
+      "L86,LUNES,Silvana Gomez Fajardo,Kareem Foods,-,SI,57,3124822039",
+      "L87,LUNES,SUPERFUDS S.A.S.,Newhealth,Pareto,SI,57,310 2042338",
+      "L88,LUNES,Suplementos Macronutrition S.A.S.,Macroblends,-,SI,57,301 2002223",
+      "L89,LUNES,SYNERGETIC SAS BIC,Herbivore Protein,Pareto,SI,57,3017474797",
+      "L90,LUNES,TODOS COMEMOS SAS,Franui,Pareto,SI,57,310 4820459",
+      "L91,LUNES,UP NUTRICIONAL FOOD SAS,Wake Up,Pareto,SI,57,304 6048310",
+      "L92,LUNES,VITAL SETAS S.A.S,Vital Setas,-,SI,57,323 5740413",
+      "L93,LUNES,WAKABA PRODUCTOS NATURALES SAS,Wakaba,-,SI,57,310 4544953",
+      "L94,LUNES,WE ARE ASTRA S.A.S.,NotCo,Pareto,SI,57,321 6279148",
+      "L95,LUNES,You Can SAS,Premier,Pareto,SI,57,322 5421445",
+      "L96,LUNES,DISTRIBUIDORA SEMILLANANDA S.A.S.,Vida Sana,Pareto,SI,57,317 2404444",
+      "L98,LUNES,ESTUDIOS E INVERSIONES DUSHI S.A.S.,Dushi,Pareto,SI,57,321 8116079",
+      "L99,LUNES,Juan Fernando Hoyos,Moltovida,-,SI,57,302 4414327",
+      "L100,LUNES,SKINNY INVESTMENT S.A.S,Fitcook,Pareto,SI,57,317 6406132",
+      "L101,LUNES,SPIGA FOODS SAS,Spiga,Pareto,SI,57,320 5219710",
+      "M1,MARTES,W&T FOOD S.A.S,Origen Natural,Pareto,SI,57,311 4700107",
+      "M2,MARTES,EKII FOODS S.A.S.,Ekii,-,SI,57,310 6765655",
+      "M4,MARTES,AGUDELO GOMEZ LAURA,Alara,-,SI,57,316 2363530",
+      "M5,MARTES,ALIMENTOS EL DORADO,Alimentos el Dorado Sas,Pareto,SI,57,313 4430938",
+      "M6,MARTES,ALIMENTOS NATURALES OKARA S.A.S,Okara,-,SI,57,310 4107856",
+      "M7,MARTES,ALVES ALIMENTOS VEGETALES S.A.S.,Alves,-,SI,57,320 6471686",
+      "M8,MARTES,ANDRES ORLANDO BORDA REYES,Marimilafit,-,SI,57,310 4518409",
+      "M9,MARTES,HIIVA FERMENTADOS S.A.S,Viiva,-,SI,57,316 3343686",
+      "M11,MARTES,ANITA'S BROWNIES S.A.S.,Anita's Brownies,-,SI,57,312 8332787",
+      "M12,MARTES,BE FOOD SAS S.A.S,Be Food,-,SI,57,300 2413293",
+      "M13,MARTES,BIOGAR ECO SAS,Biogar,-,SI,57,305 4462968",
+      "M14,MARTES,PHILIPPE PASTELERIA S A S,Philippe,-,SI,57,316 0106522",
+      "M16,MARTES,CENTURION FOODS S.A.S,Centurion,-,SI,57,321 5730517",
+      "M17,MARTES,CEZA S.A.S,Protein Bakes,-,SI,57,321 3648516",
+      "M18,MARTES,COMERCIALIZADORA AGROSIGO S A S,Catalan,-,SI,57,318 2293801",
+      "M19,MARTES,DEL ALBA S.A,Del Alba,-,SI,57,320 7875282",
+      "M20,MARTES,DELGADO NICHOLLS MANUELA,Seedology Co,-,SI,57,314 6180733",
+      "M21,MARTES,DISTRIBUIDORA DE COMESTIBLES NACIONALES Y EXTRANJEROS SAS,Farfud Foods,-,SI,57,310 5609014",
+      "M22,MARTES,Distribuidora de Sabores Prodisabor Sas,Seri Foods,-,SI,57,310 4209165",
+      "M23,MARTES,E.QUATRO S.A.S,Rafael Salgado,-,SI,57,310 7221973",
+      "M24,MARTES,EL DORADO COMEX S.A.S,El Dorado,-,SI,57,313 4430938",
+      "M26,MARTES,GREEN PERFORMANCE S.A.S,Quest,Pareto,SI,57,312 7755486",
+      "M27,MARTES,GRUPO TRADIZIONE S.A.S.,Tradizione,-,SI,57,316 7256874",
+      "M28,MARTES,HAAN SAS,Paranice,Pareto,SI,57,317 4395003",
+      "M29,MARTES,HACIENDA GOURMET S.A.S.,Hacienda Gourmet,Pareto,SI,57,311 6350737",
+      "M32,MARTES,JELA DRINKS S.A.S,Aguas Wasser,-,SI,57,318 4019610",
+      "M33,MARTES,JOHNNY ORDOGOISTIA (PUNTO VERDE),Nicolay,-,SI,57,301 2197417",
+      "M36,MARTES,Luz Helena Figueroa,HelenaXioccolats,-,SI,57,310 8506007",
+      "M37,MARTES,MARANONES DE LA ORINOQUIA SAS,Kju,-,SI,57,300 5473869",
+      "M38,MARTES,MINKA FUDZ S.A.S.,Nack Crew,-,SI,57,310 6024564",
+      "M39,MARTES,AMAZON PUTUMAYO RIVER S.A.S,Amapuri,-,SI,57,",
+      "M40,MARTES,MORENOS S.A.S,Werther's,-,SI,57,318 6494966",
+      "M43,MARTES,PRODUCCION ANDINA S.A.S.,Biota,-,SI,57,321 4727460",
+      "M44,MARTES,VITAGRO S.A.S,VitaJuz,-,SI,57,3167448907",
+      "M45,MARTES,SABBAG CHALELA NADIA MARIA,Fenicia,-,SI,57,300 5518057",
+      "M46,MARTES,SARY SOCIEDAD POR ACCIONES SIMPLIFICADA,Sary,-,SI,57,311 6340873",
+      "M47,MARTES,SERVICIOS NUTRESA S.A.S.,Naturela,Pareto,SI,57,311 6395651",
+      "M48,MARTES,SICCUM S.A.S.,Froozdy,-,SI,57,311 5611010",
+      "M49,MARTES,SIMPLE DISTRIBUCION SAS,Bioessens,-,SI,57,320 2709250",
+      "M50,MARTES,SVNUTS S.A.S.,Svnuts,-,SI,57,321 8038357",
+      "M51,MARTES,NUTRIMENTI DE COLOMBIA S.A.S,Monterojo,Pareto,SI,57,300 1291185",
+      "M53,MARTES,Yatote SAS,Yayote,-,SI,57,311 7125678",
+      "M54,MARTES,SUPLEMENTOS DE COLOMBIA S.A.S.,Sascha Fitness,Pareto,SI,57,",
+      "M55,MARTES,SAVORY SUPPLY S.A.S,Savory Supply,-,SI,57,",
+      "M56,MARTES,AGROAVICOLA SAN MARINO S A,Pavos del Campo,-,SI,57,315 7149023",
+      "M59,MARTES,BRANDES COLOMBIA S.A.S,Salvamar,-,SI,57,",
+      "M61,MARTES,CARAVELA COLOMBIA S.A.S,Casa Landino,-,SI,57,",
+      "M63,MARTES,ALIMENTOS VITALSINU S.A.S.,Vitalsinu,-,SI,57,",
+      "M64,MARTES,CAFE DE SANTA BARBARA  S.A.S.,Pergamino,-,SI,57,3015910824",
+      "M65,MARTES,DEJA-MU SUBACHOQUE SAS,Dejamu,-,SI,57,",
+      "M66,MARTES,ELEVE BIOTECH S.A.S.,Eleve,-,SI,57,",
+      "M68,MARTES,PHF SAS,Panchos Kitchen,-,SI,57,318 2822217",
+      "M69,MARTES,Precocidos Y Congelados Marchello's,Marchello's,-,SI,57,",
+      "X1,MIERCOLES,TOLEDALES S.A.S.,Toledales,-,SI,57,310 3145223",
+      "X2,MIERCOLES,ALIMENTOS Y BEBIDAS VALTIK S A S,Titanium,-,SI,57,311 4708044",
+      "X3,MIERCOLES,ALIMENTOS SALUDABLES FIT JUICE S.A.S,Fit Juice,-,SI,57,3115795228",
+      "X4,MIERCOLES,Natural Roka,Crystal Alum,-,SI,57,301 7233073",
+      "X5,MIERCOLES,NUTTI SAS,Nutti,-,SI,57,315 8006083",
+      "X6,MIERCOLES,ALUNT S.A.S.,Lakanto,-,SI,57,317 4330910",
+      "X7,MIERCOLES,ANA CONSTANZA RAMIREZ RUIZ,La Fantastica,-,SI,57,311 4748791",
+      "X9,MIERCOLES,AROMAS Y SABORES TECNICOS DE COLOMBIA S.A.,Alma,-,SI,57,315 7745563",
+      "X10,MIERCOLES,BATATICA FIT S.A.S,Bataticafit,-,SI,57,300 3185984",
+      "X11,MIERCOLES,BENDICION DE COSECHA S A S,Bencos,-,SI,57,318 6937836",
+      "X12,MIERCOLES,INDUSTRIAS VIVA NATUR S.A.S.,Viva Natur,-,SI,57,304 6454830",
+      "X13,MIERCOLES,ALTARO CORP SAS,Kaffeto Gourmet,-,SI,57,320 4723573",
+      "X14,MIERCOLES,ROMAN HERNANDEZ ALCIRA,La Chila,-,SI,57,321 2287588",
+      "X15,MIERCOLES,CULTIVIA SAS,Oa Foods,-,SI,57,310 2466991",
+      "X16,MIERCOLES,PISCU S.A.S,Piscu,-,SI,57,300 2210946",
+      "X17,MIERCOLES,NUTRISAZON S.A.S,Sazon Selecto,-,SI,57,321 4237182",
+      "X18,MIERCOLES,DANS LE FOOD S.A.S.,Dans Le Food,-,SI,57,318 5553336",
+      "X19,MIERCOLES,MRM INVESTMENT GROUP SAS,Selvit,-,SI,57,312 6912629",
+      "X20,MIERCOLES,MIA ENTERPRISE S.A.S,Mias,Pareto,SI,57,350 5437226",
+      "X21,MIERCOLES,DAKSHA ROSADO HENRIQUEZ,Pakeeto,-,SI,57,311 4258595",
+      "X22,MIERCOLES,FEED IN CO S.A.S.,Avee Fib,-,SI,57,3009667086",
+      "X23,MIERCOLES,TEIZEN CO S.A.S.,Teizen,-,SI,57,3163077172",
+      "X24,MIERCOLES,GASEOSAS LUX S.A.S.,Hatsu,-,SI,57,310 5798402",
+      "X26,MIERCOLES,INDUSTRIA NACIONAL DE GASEOSAS S.A,Coca Cola,-,SI,57,",
+      "X27,MIERCOLES,MIEL DE LA CUMBRE S.A.S,La Cumbre,Pareto,SI,57,3185170839",
+      "X29,MIERCOLES,KONFYT S.A.S,Konfyt,-,SI,57,304 3715546",
+      "X30,MIERCOLES,LETOS S.A.S.,Esponjabon,-,SI,57,",
+      "X34,MIERCOLES,PARAMO SNACKS S.A.S. BIC,Good Chips,-,SI,57,321 7570181",
+      "X35,MIERCOLES,PASTA ARTESANALE G.L.G. S.A.S.,IL Castello,-,SI,57,318 5864047",
+      "X37,MIERCOLES,SMUH S.A.S,SMUH,-,SI,57,315 2978262",
+      "X38,MIERCOLES,TAPI FOODS S.A.S.,Somos Pita,-,SI,57,319 6950370",
+      "X39,MIERCOLES,TELMO J DIAZ Y CIA SA,Cafe Mesa de los Santos,-,SI,57,3224286595",
+      "X40,MIERCOLES,COMERCIALIZADORA SAMUEL S.A.S.,Mekaddesh,-,SI,57,315 4691661",
+      "X41,MIERCOLES,Tutaa Sociedad por Acciones Simplificadas,Petmeal,-,SI,57,321 4754013",
+      "X44,MIERCOLES,Fumage Gourmet Colombia SAS,Fumage Gourmet,-,SI,57,3107731302",
+      "X45,MIERCOLES,ISLAG INVESTMENTS S.A.S,More Than Just,-,SI,57,",
+      "X46,MIERCOLES,KALPA FOODS S.A.S.,Montesol,-,SI,57,320 5244277",
+      "X47,MIERCOLES,LOMA,Loma,-,SI,57,",
+      "X48,MIERCOLES,MANITOBA S.A.S.,Manitoba,-,SI,57,311 6051922",
+      "X49,MIERCOLES,MOIS,Cazuelitas En Casa,-,SI,57,304 4942536",
+      "X50,MIERCOLES,NDUSTRIAS ARGOS SAS,Aikos,-,SI,57,",
+      "X51,MIERCOLES,THE INTERNATIONAL EXECUTIVE LTDA,Madeleine St Michel,-,SI,57,",
+      "X55,MIERCOLES,Fonterina sas,Fonterina,-,SI,57,",
+      "X57,MIERCOLES,GRUPO EMPRESARIAL LOS ALAMOS SAS,Rancho Los Alamos,-,SI,57,314 4050100",
+      "X58,MIERCOLES,Laboratorios Natural Freshly Infabo S.A.S. Instituto farmacologico Botanico S.A.S.,Hepatodren,-,SI,57,",
+      "J1,JUEVES,VIVES JAIMES CRISTINA ISABEL,Suvifit,-,SI,57,3105243083",
+      "J2,JUEVES,GIOVENT S.A.S,Kamochips,-,SI,57,321 8591060",
+      "J3,JUEVES,TABI CLEAN COLOMBIA SAS,Tabi Clean,-,SI,57,316 3194659",
+      "J4,JUEVES,TOP SPUN SAS,Top Spun,-,SI,57,318 5480618",
+      "J6,JUEVES,CORUSCARE S.A.S,Denti Essence,-,SI,57,311 2225004",
+      "J7,JUEVES,CUCINA GROUP S.A.S.,Piatto,-,SI,57,322 6202837",
+      "J8,JUEVES,SATTVA WELLNESS S.A.S,Gooms,-,SI,57,320 4299588",
+      "J9,JUEVES,ECO LE PONT SAS,Eco Le Pont,-,SI,57,318 5239255",
+      "J10,JUEVES,INVERSIONES COOL DRINK S.A.S,Cool Drink,-,SI,57,318 3264461",
+      "J11,JUEVES,MAHATI S.A.S,Mahati,-,SI,57,300 2897274",
+      "J13,JUEVES,Karen Sabrina Morales Arevalo,Huula Peach,-,SI,57,316 7808557",
+      "J15,JUEVES,MANATA SALUDABLE SAS,Manata,-,SI,57,313 8296807",
+      "J17,JUEVES,MY ECOHOME S.A.S.,Ecohome,-,SI,57,301 1337718",
+      "J21,JUEVES,PRODUCTORA DE ALIMENTOS NANY SAS,Nany,-,SI,57,320 3104828",
+      "J22,JUEVES,ALIMENTOS ARTESANALES PANZENU SAS,Anak,-,SI,57,320 5415256",
+      "J23,JUEVES,ALIMENTOS NUTRELLE S.A.S.,Nutrelle,-,SI,57,322 5970344",
+      "J26,JUEVES,INVERSIONES SILVA MOISES S.A.S.,Camoi,-,SI,57,317 4999842",
+      "J28,JUEVES,VEGAN MIXES SAS,Vegan Life,-,SI,57,320 4927539",
+      "J29,JUEVES,WODCREAM SNACKS SAS,Wodcream,-,SI,57,320 7684579",
+      "J30,JUEVES,Proscience,Proscience,-,SI,57,3136623326",
+      "J31,JUEVES,VASS RED SAS,Vass,-,SI,57,",
+      "J32,JUEVES,GRUPO DOSESE SAS,Kashu,-,SI,57,311 4416566",
+      "J33,JUEVES,GRUPO SUAGU SAS,Sagu chocolate,-,SI,57,3234983390",
+      "J36,JUEVES,SOLUTIONS COLOMBIA S.A.S,Nakai,-,SI,57,",
+      "J37,JUEVES,VITANOVA GROUP S.A.S.,Now,Pareto,SI,57,",
+      "J38,JUEVES,WUNDERWELT SAS,Wunderwelt,-,SI,57,",
+      "J39,JUEVES,ALIMENTOS MAKARENA SAS,Mauka,Pareto,SI,57,315 4099646",
+      "J40,JUEVES,DISTRIBUIDORA SEMILLANANDA S.A.S.,Vida Sana,Pareto,SI,57,317 2404444",
+      "J43,JUEVES,SKINNY INVESTMENT S.A.S,Fitcook,Pareto,SI,57,317 6406132",
+      "J48,JUEVES,DELIMARCA S.A.S,Mereze,-,SI,57,305 3626474",
+      "J51,JUEVES,iki Soul,Iki Soul,-,SI,57,305 4301909",
+      "J52,JUEVES,MAXTICAFE S.A.S.,Maxticafe,-,SI,57,",
+      "J53,JUEVES,REPRESENTACION DE PRODUCTOS Y SERVICIOS S.A.S,Maruderm,-,SI,57,",
+      "V3,VIERNES,ALSA FOODS S.A.S.,Fithub,Pareto,SI,57,304 2153222",
+      "V4,VIERNES,ALIMENTOS NATURALES OKARA S.A.S,Okara,-,SI,57,310 4107856",
+      "V6,VIERNES,HOOLI COLOMBIA SAS,Hooli,-,SI,57,321 9028382",
+      "V7,VIERNES,BIO-OIL S.A.S.,Fithub,-,SI,57,301 2260560",
+      "V8,VIERNES,LEVEL5 NUTRITION S.A.S.,Bitty,-,SI,57,323 5797907",
+      "V9,VIERNES,BLUM ORGANICS SAS,Baby Evolution,-,SI,57,316 8746594",
+      "V11,VIERNES,Cristina Rodriguez,Happy Premium Chocolate,-,SI,57,310 3675343",
+      "V12,VIERNES,LTC BEVERAGES S.A.S,Kling,-,SI,57,3125228131",
+      "V14,VIERNES,OYOLA DIAZ ANDRES FELIPE,Arvada,-,SI,57,322 3012789",
+      "V15,VIERNES,OH HONEY S.A.S.,Oh Honey,-,SI,57,318 8832564",
+      "V16,VIERNES,ADMINISTRACION DE RECURSOS Y OPORTUNIDADES S.A.S.,Natural Heaven,-,SI,57,314 6237818",
+      "V17,VIERNES,ALIMENTOS LIFT SAS,Zubu,-,SI,57,320 6924728",
+      "V18,VIERNES,CARIBBEAN KRUNCH S.A.S.,Rustle,-,SI,57,300 8109741",
+      "V19,VIERNES,INDUSTRIAS MECAFOODS SAS,Fithub,-,SI,57,320 5420114",
+      "V20,VIERNES,SELVATICA SAS,Selvatica,-,SI,57,302 7475296",
+      "V21,VIERNES,SELVA FRESCA S.A.S.,Selva Fresca,-,SI,57,318 5813976",
+      "V22,VIERNES,STEPHANY MUNERA MONSALVE,Bonatu,Pareto,SI,57,300 7396325",
+      "V25,VIERNES,PURASSANA SAS,Grassana,-,SI,57,321 9978279",
+      "V28,VIERNES,ELISEO ALEXANDER VILLAMIL RODRIGUEZ,Emmas Foods,-,SI,57,314 4759636",
+      "V29,VIERNES,NUFOODS SAS,Fithub,Pareto,SI,57,320 5219710",
+      "V31,VIERNES,PREMIUM CHOICE S.A.S.,Emborg,Pareto,SI,57,3133342945",
+      "V34,VIERNES,TOSTADITOS SUSANITA S.A.S,Susanita,-,SI,57,312 7773288",
+      "V36,VIERNES,GOURMET A PORTER SAS,Gourmet a Porter,-,SI,57,",
+      "V38,VIERNES,MADAME SUCREE S A S,Madame Sucree,-,SI,57,",
+      "V39,VIERNES,AL ALMA GROUP S.A.S.,Alimentos Yen,-,SI,57,",
+      "V40,VIERNES,ALMAGRANDE INVERSIONES S.A.S.,Frutos & Semillas,-,SI,57,3118316570",
+      "V41,VIERNES,Natalia Pombo Corte,Mai,-,SI,57,315 8785906",
+      "V42,VIERNES,FOODS AND DRINKS ALIMENTOS S.A.S.,Queseria,Pareto,SI,57,3042852242",
+      "V44,VIERNES,COMERCIALIZADORA AGROSIGO S A S,Catalan,-,SI,57,321 6380555",
+      "V45,VIERNES,GRUPO TRADIZIONE S.A.S.,Tradizione,-,SI,57,316 7256874",
+      "V47,VIERNES,MIA ENTERPRISE S.A.S,Mias,Pareto,SI,57,350 5437226",
+      "V48,VIERNES,MONKEY BREAK S.A.S,Monkey,Pareto,SI,57,314 5410520",
+      "V50,VIERNES,PHILIPPE PASTELERIA S A S,Philippe,-,SI,57,316 0106522",
+      "V52,VIERNES,SARY SOCIEDAD POR ACCIONES SIMPLIFICADA,Sary,-,SI,57,311 6340873",
+      "P_1785945588613_2421,MIERCOLES,TERRAPRETA AM S.A.S.,-,-,SI,57,",
+      "P_1785945724304_8910,JUEVES,GAIA FOODS S.A.S.,-,Pareto,SI,57,",
+      "P_1787667849718_1359,MIERCOLES,GROWTH MARKETING AGENCY S.A.S.,Soma,Pareto,SI,57,304 6153896",
+      "P_1788280312152_6820,LUNES,Combos Fithub,All Supplier,-,SI,57,304 6475226",
+      "P_1788280318613_7191,MIERCOLES,Combos Fithub,All Supplier,-,SI,57,304 6475226",
+      "P_1788280323001_4605,VIERNES,Combos Fithub,All Supplier,-,SI,57,304 6475226",
+      "P_1788293038607_239,LUNES,NOE CABRALES SAS,Noe Cabrales,Pareto,SI,57,310 6132553",
+      "P_1788293042519_5120,JUEVES,NOE CABRALES SAS,Noe Cabrales,Pareto,SI,57,310 6132553",
+      "P_1788382084434_4007,VIERNES,Alcampo Colombia,Alcampo,Pareto,SI,57,317 3317204",
+      "P_1788444231317_6907,LUNES,INVERSIONES MONDAY SAS,-,-,SI,57,317 4020984",
+      "P_1788467331190_5656,VIERNES,CESAR AUGUSTO MONROY DIAZ,Origen Natural,Pareto,SI,57,316 4744722",
+      "P_1791233515956_8008,JUEVES,ALIMENTOS PRIMARIO SAS,Primario,Pareto,SI,57,",
+      "P_1791233577075_3777,JUEVES,DOWOLF SAS,Dowolf,Pareto,SI,57,",
+      "P_1791906946458_8711,MARTES,FRU BITE S.A.S,-,-,SI,57,",
+      "P_1792093992136_5201,VIERNES,ZOE BICYCLES SAS,Neversecond,Pareto,SI,57,",
+      "P_1792094302143_9033,VIERNES,ABUDINEN ORDONEZ DANIEL ENRIQUE,-,-,SI,57,",
+      "P_1792094369247_9528,VIERNES,BARBARO SABORES SAS,-,-,SI,57,",
+      "P_1792094389252_6749,VIERNES,Best Choices y Cia Sas,-,-,SI,57,",
+      "P_1792094406642_4004,VIERNES,COMERCIAL + BIOS S. A. S.,-,-,SI,57,313 5861019",
+      "P_1792094418129_1324,VIERNES,DOMADORES DEL FUEGO S.A.S.,-,-,SI,57,",
+      "P_1792094450683_8312,VIERNES,HELADERIA MAGDA S.A.S,-,-,SI,57,",
+      "P_1792094468518_5513,VIERNES,INTERAMERICAN FOODS S.A.S.,-,-,SI,57,",
+      "P_1792094481795_3479,VIERNES,INVERLEOKA S.A.S.,-,-,SI,57,",
+      "P_1792094495624_5477,VIERNES,INVERSIONES LA PLANETA S EN C. S.,-,-,SI,57,",
+      "P_1792094526523_6425,VIERNES,INVERSIONES MUTANT NUTRITION SAS,-,-,SI,57,",
+      "P_1792094563400_8051,VIERNES,LENTEJA EXPRESS S.A.S.,-,-,SI,57,",
+      "P_1792094601261_9697,VIERNES,MAESTRI MILANO SAS,-,-,SI,57,",
+      "P_1792094630676_5609,VIERNES,Orso S.A.S.,-,-,SI,57,",
+      "P_1792094648430_156,VIERNES,Pricesmart Colombia S A S,-,-,SI,57,",
+      "P_1792094662093_8490,VIERNES,RICARDO EMANUEL ROJAS AVELLA,-,-,SI,57,",
+      "P_1792094705887_5531,LUNES,SUSI S.A.S.,-,-,SI,57,",
+      "P_1795019751662_6765,MIERCOLES,COMERCIALIZADORA CHOP S.A.S.,Chop,Pareto,SI,57,",
+      "JUEVES,PRUNUS FOODS GROUP COLOMBIA S.A.S,SI,57",
+      "JUEVES,Naruna Foods Sas,SI,57",
+      "JUEVES,NUTRIMENTI DE COLOMBIA S.A.S.,SI,57",
+      "JUEVES,ONNA WELLNESS S.A.S.,SI,57",
+      "JUEVES,ORGANIZACION PANADERIA NUEVA YORK S.A.S BIC,SI,57",
+      "JUEVES,Oscar Daniel Mora Herrera,SI,57",
+      "JUEVES,PLAN B INVESTMENTS S.A.S,SI,57",
+      "JUEVES,PLASTIGESTION DEL CARIBE S.A.S,SI,57",
+      "JUEVES,POWER LAB S.A.S.,SI,57",
+      "JUEVES,Pravista LLC,SI,57",
+      "JUEVES,PROBA S.A.S.,SI,57",
+      "JUEVES,QUINTO ELEMENTO EL CIELO EN LA TIERRA SAS,SI,57",
+      "JUEVES,SANTA ANITA NAPOLES SAS,SI,57",
+      "JUEVES,SANTA REYES S.A.S,SI,57",
+      "JUEVES,SOLUCIONES MANA S.A.S.,SI,57",
+      "JUEVES,Supertiendas y Droguerias Olimpicas S.A.,SI,57",
+      "JUEVES,VIVO HOSPITALITY GROUP,SI,57",
+      "MIERCOLES,AGROSEVA S.A.S,SI,57",
+      "MIERCOLES,ALIKLEAN S.A.S,SI,57",
+      "MIERCOLES,ALL NATURAL COLOMBIA S.A.S.,SI,57",
+      "MIERCOLES,AMERICAN COMMERCE SERVICE S.A.S.,SI,57",
+      "MIERCOLES,AMOR Y NATURAL S.A.S.,SI,57",
+      "MIERCOLES,BEAUTY AND HEALTH COSMETICS S.A.S.,SI,57",
+      "MIERCOLES,C.A. NATURAL FOODS S A S,SI,57",
+      "MIERCOLES,CARIBBEAN GREEN POWER S.A.S.,SI,57",
+      "MIERCOLES,CARLOS ALFONSO CUERVO RODRIGUEZ,SI,57",
+      "MIERCOLES,CK AMAZONAS S.A.S.,SI,57",
+      "MIERCOLES,COCINA DEL BIENESTAR S.A.S,SI,57",
+      "MIERCOLES,COMERCIALIZADORA ATEYBA C.I S.A.S,SI,57",
+      "MIERCOLES,COMERCIALIZADORA CITRICOS J GUERRERO S.A.S,SI,57",
+      "MIERCOLES,COMPANIA PESQUERA DEL MAR S.A.S,SI,57",
+      "MIERCOLES,COTRADING COLOMBIA S.A.S,SI,57",
+      "MIERCOLES,CUSTOM PET ZONA FRANCA S.A.S,SI,57",
+      "MIERCOLES,DISTRIBUCIONES DEPORTIVAS ZONA CARDIO S.A.S.,SI,57",
+      "MIERCOLES,DISTRIBUIDORA DE VINOS Y LICORES S.A.S.,SI,57",
+      "MIERCOLES,ELIXIR BEAUTY AND HEALTH S.A.S.,SI,57",
+      "MIERCOLES,ENTORNO IMPORT & EXPORT S.A.S,SI,57",
+      "MIERCOLES,ETICOS S.A.S.,SI,57",
+      "MIERCOLES,FOODIESCHIPS S.A.S.,SI,57",
+      "MIERCOLES,FRESQUERIA MYN S.A.S.,SI,57",
+      "MIERCOLES,G.E.N. TECH COLOMBIA S.A.S,SI,57",
+      "VIERNES,GASEOSAS COLOMBIANAS S.A.S.,SI,57",
+      "VIERNES,GLOBAL WINE & SPIRITS S.A.S,SI,57",
+      "VIERNES,GRECO TRADING S.A.S,SI,57",
+      "VIERNES,GRUPO FRUTELLI SAS,SI,57",
+      "VIERNES,GRUPO GYPSYS SA,SI,57",
+      "VIERNES,GRUPO INFESA S.A.S,SI,57",
+      "VIERNES,GRUPO KALLPASAPA SAS,SI,57",
+      "VIERNES,HARU BIENESTAR S.A.S.,SI,57",
+      "VIERNES,HORTIFRUT COLOMBIA S.A.S,SI,57",
+      "VIERNES,INTERFUDS COLOMBIA S.A.S.,SI,57",
+      "VIERNES,JQ ASOCIADOS SAS,SI,57",
+      "VIERNES,LA RENACIENTE ALIMENTOS SAS,SI,57",
+      "VIERNES,LUISA CHIMA S.A.S.,SI,57",
+      "VIERNES,MAGIA NEGRA CHOCOLATERIA SAS,SI,57",
+      "VIERNES,MEGAMARKET S.A.S.,SI,57",
+      "VIERNES,MERKATO S.A.S,SI,57"
+    ].join("\n");
+
+    // URL /exec de la Web App de Apps Script. Si la pegas aqui, todo el equipo
+    // sincroniza automaticamente sin tener que configurarla en su navegador.
+    const DEFAULT_SCRIPT_URL = "";
+
+    // localStorage protegido (algunos navegadores/modo privado lo bloquean)
+    const store = {
+      get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+    };
+
+    // Semana ISO actual y dia habil actual (para abrir en la semana/dia de hoy)
+    function currentIsoWeek() {
+      const d = new Date();
+      const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+      const day = t.getUTCDay() || 7;
+      t.setUTCDate(t.getUTCDate() + 4 - day);
+      const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+      return Math.ceil(((t - y0) / 86400000 + 1) / 7);
+    }
+    function currentWorkday() {
+      const map = ["LUNES", "LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES", "LUNES"];
+      return map[new Date().getDay()];
+    }
+
+    // Lectura de Apps Script: fetch normal y, si el navegador lo bloquea por CORS, JSONP
+    function jsonp(url, timeoutMs = 20000) {
+      return new Promise((resolve, reject) => {
+        const cb = "__frecCb" + Date.now() + Math.floor(Math.random() * 1000);
+        const sc = document.createElement("script");
+        const timer = setTimeout(() => { cleanup(); reject(new Error("Tiempo de espera agotado (JSONP)")); }, timeoutMs);
+        function cleanup() { clearTimeout(timer); delete window[cb]; sc.remove(); }
+        window[cb] = (data) => { cleanup(); resolve(data); };
+        sc.onerror = () => { cleanup(); reject(new Error("No se pudo cargar JSONP")); };
+        sc.src = url + (url.includes("?") ? "&" : "?") + "callback=" + cb;
+        document.body.appendChild(sc);
+      });
+    }
+    async function getJson(url) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return JSON.parse(await res.text());
+      } catch (e) {
+        try { return await jsonp(url); } catch (_) { throw e; }
+      }
+    }
+
+    const CONFIG_KEY = "frecuencia_bogota_stf15_cfg_v12";
+    const CACHE_KEY = "frecuencia_bogota_stf15_cache_v12";
+    const DAY_TABS = [
+      { key: "LUNES", label: "Lunes" },
+      { key: "MARTES", label: "Martes" },
+      { key: "MIERCOLES", label: "Miercoles" },
+      { key: "JUEVES", label: "Jueves" },
+      { key: "VIERNES", label: "Viernes" }
+    ];
+
+    function normalizeDay(raw) {
+      const clean = String(raw || "")
+        .trim()
+        .toUpperCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+      return DAY_TABS.some((d) => d.key === clean) ? clean : "";
+    }
+
+    function dayLabel(key) {
+      const found = DAY_TABS.find((d) => d.key === key);
+      return found ? found.label.toUpperCase() : key;
+    }
+
+    function buildPhone(codRaw, telRaw) {
+      const cod = String(codRaw || "57").replace(/\D/g, "") || "57";
+      const digits = String(telRaw || "").replace(/\D/g, "");
+      if (!digits) return "";
+      return digits.startsWith(cod) ? digits : cod + digits;
+    }
+
+    function parseCsv() {
+      const lines = RAW_CSV.split("\n").slice(1);
+      return lines.map((line, idx) => {
+        const p = line.split(",").map((c) => c.trim());
+        const firstDay = normalizeDay(p[0]);
+
+        if (firstDay) {
+          const proveedor = p[1] || "";
+          const cod = (p[3] || "57").replace(/\D/g, "") || "57";
+          const telRaw = p.slice(4).join(" ").trim();
+          return {
+            id: `AUTO_${idx + 1}`,
+            dia: firstDay,
+            proveedor,
+            brand: "-",
+            tipo: "-",
+            cod,
+            phone: buildPhone(cod, telRaw),
+            phoneDisplay: telRaw
+          };
+        }
+
+        const id = p[0] || `ROW_${idx + 1}`;
+        const dia = normalizeDay(p[1]) || "LUNES";
+        const proveedor = p[2] || "";
+        const brand = p[3] || "-";
+        const tipo = p[4] || "-";
+        const cod = (p[6] || "57").replace(/\D/g, "") || "57";
+        const telRaw = p.slice(7).join(" ").trim();
+        return {
+          id,
+          dia,
+          proveedor,
+          brand,
+          tipo,
+          cod,
+          phone: buildPhone(cod, telRaw),
+          phoneDisplay: telRaw
+        };
+      }).filter((r) => r.proveedor);
+    }
+
+    let cfg = {
+      scriptUrl: store.get(CONFIG_KEY + "_url") || DEFAULT_SCRIPT_URL,
+      usuario: store.get(CONFIG_KEY + "_user") || "Ricardo De La Hoz"
+    };
+
+    let state = {
+      selectedWeek: currentIsoWeek(),
+      selectedDay: currentWorkday(),
+      search: "",
+      statusFilter: "all",
+      onlyObs: false,
+      editingIndex: -1,
+      records: parseCsv(),
+      checks: {},
+      obsMap: {}
+    };
+
+    function showDiag(msg) {
+      const box = document.getElementById("diagBox");
+      if (!msg) {
+        box.textContent = "";
+        box.classList.remove("show");
+        return;
+      }
+      box.textContent = msg;
+      box.classList.add("show");
+    }
+
+    function setSyncStatus(text, type = "sync") {
+      const badge = document.getElementById("syncBadge");
+      badge.textContent = text;
+      badge.className = "badge " + type;
+    }
+
+    function saveLocalCache() {
+      try {
+        store.set(CACHE_KEY, JSON.stringify({
+          records: state.records,
+          checks: state.checks,
+          obsMap: state.obsMap
+        }));
+      } catch (_) {}
+    }
+
+    function loadLocalCache() {
+      try {
+        const raw = store.get(CACHE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.records) && parsed.records.length) state.records = parsed.records;
+        if (parsed.checks && typeof parsed.checks === "object") state.checks = parsed.checks;
+        if (parsed.obsMap && typeof parsed.obsMap === "object") state.obsMap = parsed.obsMap;
+      } catch (_) {}
+    }
+
+    function getObs(week, dia, id) {
+      return (state.obsMap[week] && state.obsMap[week][dia] && state.obsMap[week][dia][id]) || "";
+    }
+
+    function setObs(week, dia, id, val) {
+      if (!state.obsMap[week]) state.obsMap[week] = {};
+      if (!state.obsMap[week][dia]) state.obsMap[week][dia] = {};
+      state.obsMap[week][dia][id] = val;
+    }
+
+    function formatNow() {
+      const now = new Date();
+      return `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+    }
+
+    function validateScriptUrl(url) {
+      if (!url) return "";
+      if (url.includes("docs.google.com/spreadsheets")) {
+        return "Pegaste el enlace de Google Sheets. Usa la URL /exec de Apps Script o dejala vacia para trabajar en local.";
+      }
+      if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec(\?.*)?$/i.test(url)) {
+        return "La URL debe ser una Web App de Google Apps Script terminada en /exec.";
+      }
+      return "";
+    }
+
+    async function sendPost(payload) {
+      saveLocalCache();
+      if (!cfg.scriptUrl) {
+        setSyncStatus("Guardado local", "sync");
+        return true;
+      }
+      const err = validateScriptUrl(cfg.scriptUrl);
+      if (err) {
+        setSyncStatus("Guardado local", "");
+        showDiag(err);
+        return false;
+      }
+      setSyncStatus("Guardando...", "");
+      try {
+        await fetch(cfg.scriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        showDiag("");
+        setSyncStatus("Guardado en Drive", "sync");
+        return true;
+      } catch (e) {
+        setSyncStatus("Error al guardar", "error");
+        showDiag("Error al enviar a Drive: " + e.message);
+        return false;
+      }
+    }
+
+    async function pushRowToDrive(record, checked, action = "estado") {
+      await sendPost({
+        action,
+        semana: state.selectedWeek,
+        dia: record.dia,
+        item: record.id,
+        stf15: Boolean(checked),
+        stf51: false,
+        observacion: getObs(state.selectedWeek, record.dia, record.id),
+        usuario: cfg.usuario || "Usuario",
+        fechaHora: formatNow(),
+        proveedor: record.proveedor
+      });
+    }
+
+    async function pushCatalogToDrive(detalle = "Catalogo actualizado") {
+      await sendPost({
+        action: "sync_proveedores",
+        semana: state.selectedWeek,
+        dia: state.selectedDay,
+        item: "CATALOGO",
+        detalle,
+        usuario: cfg.usuario || "Usuario",
+        fechaHora: formatNow(),
+        proveedores: state.records
+      });
+    }
+
+    function isUserEditing() {
+      const el = document.activeElement;
+      if (!el) return false;
+      return el.classList.contains("obs-input") || el.tagName === "INPUT" || el.tagName === "SELECT";
+    }
+
+    function resetEditorForm() {
+      state.editingIndex = -1;
+      document.getElementById("editorTitle").textContent = "Agregar proveedor y su dia de frecuencia:";
+      document.getElementById("editorPanel").classList.remove("editing-mode");
+      document.getElementById("btnSaveProveedor").textContent = "Guardar Proveedor";
+      document.getElementById("btnCancelEdit").style.display = "none";
+      document.getElementById("newId").value = "";
+      document.getElementById("newDia").value = state.selectedDay;
+      document.getElementById("newProveedor").value = "";
+      document.getElementById("newBrand").value = "";
+      document.getElementById("newTipo").value = "";
+      document.getElementById("newPhone").value = "";
+    }
+
+    function startEditProveedor(rec) {
+      const idx = state.records.indexOf(rec);
+      if (idx < 0) return;
+      state.editingIndex = idx;
+      const panel = document.getElementById("editorPanel");
+      panel.classList.add("open", "editing-mode");
+      document.getElementById("editorTitle").textContent = `Editando proveedor: ${rec.proveedor} (${rec.id})`;
+      document.getElementById("btnSaveProveedor").textContent = "Actualizar Proveedor";
+      document.getElementById("btnCancelEdit").style.display = "inline-flex";
+      document.getElementById("newId").value = rec.id;
+      document.getElementById("newDia").value = rec.dia;
+      document.getElementById("newProveedor").value = rec.proveedor;
+      document.getElementById("newBrand").value = rec.brand === "-" ? "" : rec.brand;
+      document.getElementById("newTipo").value = rec.tipo === "-" ? "" : rec.tipo;
+      document.getElementById("newPhone").value = rec.phoneDisplay || "";
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      document.getElementById("newPhone").focus();
+    }
+
+    async function loadEstadoFromDrive() {
+      if (!cfg.scriptUrl) {
+        renderAll();
+        setSyncStatus("Proveedores cargados", "sync");
+        return;
+      }
+      const err = validateScriptUrl(cfg.scriptUrl);
+      if (err) {
+        setSyncStatus("URL no /exec", "");
+        showDiag(err);
+        return;
+      }
+
+      setSyncStatus("Sincronizando...", "");
+      try {
+        const sep = cfg.scriptUrl.includes("?") ? "&" : "?";
+        const data = await getJson(`${cfg.scriptUrl}${sep}t=${Date.now()}`);
+        if (!data || data.ok === false) {
+          throw new Error((data && data.error) || "Respuesta invalida de Apps Script.");
+        }
+
+        if (Array.isArray(data.proveedores) && data.proveedores.length > 1) {
+          const parsedProv = [];
+          for (let i = 1; i < data.proveedores.length; i++) {
+            const r = data.proveedores[i].map((c) => String(c ?? "").trim());
+            const firstDay = normalizeDay(r[0]);
+            if (firstDay) {
+              const proveedor = r[1] || "";
+              const cod = (r[3] || "57").replace(/\D/g, "") || "57";
+              const telRaw = r.slice(4).join(" ").trim();
+              if (proveedor) {
+                parsedProv.push({
+                  id: `AUTO_${i}`,
+                  dia: firstDay,
+                  proveedor,
+                  brand: "-",
+                  tipo: "-",
+                  cod,
+                  phone: buildPhone(cod, telRaw),
+                  phoneDisplay: telRaw
+                });
+              }
+            } else {
+              const id = r[0] || `ROW_${i}`;
+              const dia = normalizeDay(r[1]) || "LUNES";
+              const proveedor = r[2] || "";
+              const brand = r[3] || "-";
+              const tipo = r[4] || "-";
+              const cod = (r[6] || "57").replace(/\D/g, "") || "57";
+              const telRaw = r.slice(7).join(" ").trim();
+              if (proveedor) {
+                parsedProv.push({
+                  id,
+                  dia,
+                  proveedor,
+                  brand,
+                  tipo,
+                  cod,
+                  phone: buildPhone(cod, telRaw),
+                  phoneDisplay: telRaw
+                });
+              }
+            }
+          }
+          if (parsedProv.length > 0) state.records = parsedProv;
+        }
+
+        if (Array.isArray(data.rows)) {
+          for (let i = 1; i < data.rows.length; i++) {
+            const row = data.rows[i];
+            const sema = Number(row[0]);
+            const dia = normalizeDay(row[1]) || "LUNES";
+            const item = String(row[2] || "").trim();
+            const stf15 = row[3] === true || String(row[3]).toUpperCase() === "TRUE";
+            const obs = String(row[5] ?? "");
+            if (!sema || !item || item === "CATALOGO") continue;
+            if (!state.checks[sema]) state.checks[sema] = {};
+            if (!state.checks[sema][dia]) state.checks[sema][dia] = {};
+            state.checks[sema][dia][item] = stf15;
+            setObs(sema, dia, item, obs);
+          }
+        }
+
+        saveLocalCache();
+        showDiag("");
+        setSyncStatus(`Sincronizado ${new Date().toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`, "sync");
+        if (!isUserEditing()) renderAll();
+      } catch (e) {
+        setSyncStatus("Error de sync", "error");
+        showDiag("No se pudo sincronizar con Drive: " + e.message);
+      }
+    }
+
+    function initWeekSelect() {
+      const sel = document.getElementById("weekSelect");
+      sel.innerHTML = "";
+      for (let w = 1; w <= 53; w++) {
+        const opt = document.createElement("option");
+        opt.value = w;
+        opt.textContent = `Semana ${w}`;
+        if (w === state.selectedWeek) opt.selected = true;
+        sel.appendChild(opt);
+      }
+      sel.addEventListener("change", (e) => {
+        state.selectedWeek = Number(e.target.value);
+        renderAll();
+      });
+    }
+
+    function renderDaysBar() {
+      const bar = document.getElementById("daysBar");
+      bar.innerHTML = "";
+      const weekMap = state.checks[state.selectedWeek] || {};
+      DAY_TABS.forEach((d) => {
+        const list = state.records.filter((r) => r.dia === d.key);
+        const dayMap = weekMap[d.key] || {};
+        const done = list.filter((r) => Boolean(dayMap[r.id])).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `day-tab ${state.selectedDay === d.key ? "active" : ""}`;
+        btn.innerHTML = `<span style="font-weight:700;">${d.label}</span><span style="font-weight:700;font-size:0.8rem;">${done}/${list.length}</span>`;
+        btn.addEventListener("click", () => {
+          state.selectedDay = d.key;
+          renderAll();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderKpis() {
+      const list = state.records.filter((r) => r.dia === state.selectedDay);
+      const dayMap = (state.checks[state.selectedWeek] && state.checks[state.selectedWeek][state.selectedDay]) || {};
+      const total = list.length;
+      const done = list.filter((r) => Boolean(dayMap[r.id])).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const obsCount = list.filter((r) => getObs(state.selectedWeek, r.dia, r.id).trim().length > 0).length;
+      document.getElementById("kpiProgress").textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById("kpiObs").textContent = String(obsCount);
+    }
+
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function renderTable() {
+      const q = state.search.trim().toLowerCase();
+      const searchingAllDays = q.length > 0;
+      const pool = searchingAllDays
+        ? state.records
+        : state.records.filter((r) => r.dia === state.selectedDay);
+
+      const weekMap = state.checks[state.selectedWeek] || {};
+
+      const filtered = pool.filter((r) => {
+        const dayMap = weekMap[r.dia] || {};
+        const checked = Boolean(dayMap[r.id]);
+        const obsText = getObs(state.selectedWeek, r.dia, r.id);
+        const hasObs = obsText.trim().length > 0;
+        if (q && !r.proveedor.toLowerCase().includes(q) && !r.brand.toLowerCase().includes(q) && !r.tipo.toLowerCase().includes(q) && !r.id.toLowerCase().includes(q)) return false;
+        if (state.statusFilter === "pending" && checked) return false;
+        if (state.statusFilter === "requested" && !checked) return false;
+        if (state.onlyObs && !hasObs) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
+      document.getElementById("visibleCountLabel").textContent = searchingAllDays
+        ? `Mostrando ${filtered.length} de ${state.records.length} (toda la semana) · Semana ${state.selectedWeek}`
+        : `Mostrando ${filtered.length} de ${pool.length} · Semana ${state.selectedWeek}`;
+
+      filtered.forEach((r) => {
+        const dayMap = weekMap[r.dia] || {};
+        const checked = Boolean(dayMap[r.id]);
+        const obsText = getObs(state.selectedWeek, r.dia, r.id);
+        const hasObs = obsText.trim().length > 0;
+        const tr = document.createElement("tr");
+        if (hasObs) tr.classList.add("has-obs");
+
+        const msg = encodeURIComponent(WHATSAPP_MESSAGE);
+
+        const waBtn = r.phone
+          ? `<a class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" href="https://wa.me/${r.phone}?text=${msg}">WhatsApp</a>`
+          : `<button type="button" class="btn btn-whatsapp disabled" disabled>Sin tel.</button>`;
+
+        const editBtn = `<button type="button" class="btn btn-edit" title="Editar datos del proveedor">Editar</button>`;
+        const delBtn = `<button type="button" class="btn btn-delete" title="Eliminar proveedor de la frecuencia">Eliminar</button>`;
+
+        const dayOptions = DAY_TABS.map(
+          (d) => `<option value="${d.key}" ${r.dia === d.key ? "selected" : ""}>${d.label.toUpperCase()}</option>`
+        ).join("");
+
+        const dayBadge = searchingAllDays
+          ? `<span class="day-tag">${escapeAttr(dayLabel(r.dia))}</span>`
+          : "";
+
+        tr.innerHTML = `
+          <td>
+            <div class="prov-name">${escapeAttr(r.proveedor)}${dayBadge}</div>
+            <div class="meta-sub">${escapeAttr(r.id)} · ${escapeAttr(r.phoneDisplay || "Sin tel.")}</div>
+          </td>
+          <td>${escapeAttr(r.brand)}</td>
+          <td>${escapeAttr(r.tipo)}</td>
+          <td><select class="day-select">${dayOptions}</select></td>
+          <td style="text-align:center;"><input type="checkbox" class="chk-box" ${checked ? "checked" : ""} /></td>
+          <td><input type="text" class="obs-input" value="${escapeAttr(obsText)}" placeholder="Escriba novedad..." /></td>
+          <td><div class="actions-cell">${waBtn}${editBtn}${delBtn}</div></td>
+        `;
+
+        tr.querySelector(".day-select").addEventListener("change", async (e) => {
+          const oldDia = r.dia;
+          const newDia = normalizeDay(e.target.value) || "LUNES";
+          r.dia = newDia;
+          if (state.checks[state.selectedWeek] && state.checks[state.selectedWeek][oldDia] && r.id in state.checks[state.selectedWeek][oldDia]) {
+            if (!state.checks[state.selectedWeek][newDia]) state.checks[state.selectedWeek][newDia] = {};
+            state.checks[state.selectedWeek][newDia][r.id] = state.checks[state.selectedWeek][oldDia][r.id];
+          }
+          if (obsText) setObs(state.selectedWeek, newDia, r.id, obsText);
+          renderAll();
+          await pushCatalogToDrive(`Frecuencia de ${r.proveedor} (${r.id}) cambiada de ${oldDia} a ${newDia}`);
+        });
+
+        tr.querySelector(".chk-box").addEventListener("change", async (e) => {
+          const val = e.target.checked;
+          if (!state.checks[state.selectedWeek]) state.checks[state.selectedWeek] = {};
+          if (!state.checks[state.selectedWeek][r.dia]) state.checks[state.selectedWeek][r.dia] = {};
+          state.checks[state.selectedWeek][r.dia][r.id] = val;
+          renderDaysBar();
+          renderKpis();
+          await pushRowToDrive(r, val, "check_stf15");
+        });
+
+        tr.querySelector(".obs-input").addEventListener("change", async (e) => {
+          setObs(state.selectedWeek, r.dia, r.id, e.target.value);
+          renderKpis();
+          renderTable();
+          await pushRowToDrive(r, Boolean(dayMap[r.id]), "observacion");
+        });
+
+        tr.querySelector(".btn-edit").addEventListener("click", () => {
+          startEditProveedor(r);
+        });
+
+        tr.querySelector(".btn-delete").addEventListener("click", async () => {
+          const ok = confirm(`Eliminar a "${r.proveedor}" (${r.id}) de la frecuencia del ${dayLabel(r.dia)}?`);
+          if (!ok) return;
+          if (state.editingIndex >= 0 && state.records[state.editingIndex] === r) {
+            resetEditorForm();
+          }
+          state.records = state.records.filter((item) => item !== r);
+          renderAll();
+          await pushCatalogToDrive(`Proveedor ${r.proveedor} (${r.id}) eliminado de ${r.dia}`);
+        });
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAll() {
+      renderDaysBar();
+      renderKpis();
+      renderTable();
+    }
+
+    document.getElementById("scriptUrlInput").value = cfg.scriptUrl;
+    document.getElementById("userNameInput").value = cfg.usuario;
+    document.getElementById("userBadge").textContent = cfg.usuario;
+
+    document.getElementById("btnSaveConfig").addEventListener("click", () => {
+      cfg.scriptUrl = document.getElementById("scriptUrlInput").value.trim();
+      cfg.usuario = document.getElementById("userNameInput").value.trim() || "Usuario";
+      store.set(CONFIG_KEY + "_url", cfg.scriptUrl);
+      store.set(CONFIG_KEY + "_user", cfg.usuario);
+      document.getElementById("userBadge").textContent = cfg.usuario;
+      if (!cfg.scriptUrl) {
+        showDiag("");
+        setSyncStatus("Guardado local", "sync");
+        return;
+      }
+      const err = validateScriptUrl(cfg.scriptUrl);
+      if (err) {
+        showDiag(err);
+        setSyncStatus("URL no /exec", "");
+      } else {
+        showDiag("");
+        loadEstadoFromDrive();
+      }
+    });
+
+    document.getElementById("btnPushCatalog").addEventListener("click", async () => {
+      await pushCatalogToDrive("Publicacion manual del catalogo de proveedores");
+    });
+
+    document.getElementById("btnToggleEditor").addEventListener("click", () => {
+      const panel = document.getElementById("editorPanel");
+      const opening = !panel.classList.contains("open");
+      panel.classList.toggle("open", opening);
+      if (!opening) resetEditorForm();
+    });
+
+    document.getElementById("btnCancelEdit").addEventListener("click", () => {
+      resetEditorForm();
+    });
+
+    document.getElementById("btnSaveProveedor").addEventListener("click", async () => {
+      const proveedor = document.getElementById("newProveedor").value.trim();
+      if (!proveedor) {
+        showDiag("Debes escribir el nombre del proveedor.");
+        return;
+      }
+      const dia = normalizeDay(document.getElementById("newDia").value) || "LUNES";
+      const id = (document.getElementById("newId").value.trim() || `${dia[0]}${Date.now().toString().slice(-3)}`).toUpperCase();
+      const brand = document.getElementById("newBrand").value.trim() || "-";
+      const tipo = document.getElementById("newTipo").value.trim() || "-";
+      const telRaw = document.getElementById("newPhone").value.trim();
+
+      const itemObj = {
+        id,
+        dia,
+        proveedor,
+        brand,
+        tipo,
+        cod: "57",
+        phone: buildPhone("57", telRaw),
+        phoneDisplay: telRaw
+      };
+
+      const wasEditing = state.editingIndex >= 0 && state.editingIndex < state.records.length;
+      if (wasEditing) {
+        const oldRec = state.records[state.editingIndex];
+        if (oldRec.id !== id && state.checks[state.selectedWeek] && state.checks[state.selectedWeek][oldRec.dia] && oldRec.id in state.checks[state.selectedWeek][oldRec.dia]) {
+          if (!state.checks[state.selectedWeek][dia]) state.checks[state.selectedWeek][dia] = {};
+          state.checks[state.selectedWeek][dia][id] = state.checks[state.selectedWeek][oldRec.dia][oldRec.id];
+        }
+        const oldObs = getObs(state.selectedWeek, oldRec.dia, oldRec.id);
+        if (oldObs) setObs(state.selectedWeek, dia, id, oldObs);
+        state.records[state.editingIndex] = itemObj;
+      } else {
+        const idx = state.records.findIndex((r) => r.id.toUpperCase() === id);
+        if (idx >= 0) state.records[idx] = itemObj;
+        else state.records.push(itemObj);
+      }
+
+      state.selectedDay = dia;
+      resetEditorForm();
+      renderAll();
+      await pushCatalogToDrive(
+        wasEditing
+          ? `Proveedor ${proveedor} (${id}) editado en ${dia}`
+          : `Proveedor ${proveedor} (${id}) guardado en ${dia}`
+      );
+    });
+
+    document.getElementById("btnLoadEstado").addEventListener("click", loadEstadoFromDrive);
+    document.getElementById("searchInput").addEventListener("input", (e) => { state.search = e.target.value; renderTable(); });
+    document.getElementById("statusFilter").addEventListener("change", (e) => { state.statusFilter = e.target.value; renderTable(); });
+    document.getElementById("btnOnlyObs").addEventListener("click", (e) => {
+      state.onlyObs = !state.onlyObs;
+      e.currentTarget.classList.toggle("active", state.onlyObs);
+      renderTable();
+    });
+
+    loadLocalCache();
+    initWeekSelect();
+    renderAll();
+
+    if (cfg.scriptUrl) {
+      const err = validateScriptUrl(cfg.scriptUrl);
+      if (err) {
+        showDiag(err);
+        setSyncStatus("URL no /exec", "");
+      } else {
+        loadEstadoFromDrive();
+      }
+    } else {
+      setSyncStatus("Proveedores cargados", "sync");
+    }
+
+    setInterval(() => {
+      const autoChk = document.getElementById("autoSyncChk");
+      if (cfg.scriptUrl && !validateScriptUrl(cfg.scriptUrl) && autoChk && autoChk.checked && !isUserEditing()) {
+        loadEstadoFromDrive();
+      }
+    }, 45000);
+  </script>
+</body>
+</html>
